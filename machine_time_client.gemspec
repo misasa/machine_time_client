@@ -19,8 +19,6 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_runtime_dependency 'activeresource', '>= 5.1.1'
-  # ActiveSupport 6.1 relies on concurrent-ruby loading Logger on Ruby 2.6.
-  spec.add_runtime_dependency 'concurrent-ruby', '~> 1.3', '< 1.3.5'
   spec.add_runtime_dependency 'logger'
   spec.add_runtime_dependency 'ostruct'
 
