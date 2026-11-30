@@ -1,3 +1,4 @@
+require "logger"
 require "active_resource"
 require "machine_time_client"
 require 'machine_time_client/session'
@@ -21,7 +22,7 @@ module MachineTimeClient
   	def self.action_path(id, action, prefix_options = {}, query_options = nil)
   		check_prefix_options(prefix_options)
   		prefix_options, query_options = split_options(prefix_options) if query_options.nil?
-  		"#{prefix(prefix_options)}#{collection_name}/#{URI.parser.escape id.to_s}/#{action}#{format_extension}#{query_string(query_options)}"
+  		"#{prefix(prefix_options)}#{collection_name}/#{URI.encode_www_form_component(id.to_s)}/#{action}#{format_extension}#{query_string(query_options)}"
   	end
 
   	def action_path(action, options = nil)

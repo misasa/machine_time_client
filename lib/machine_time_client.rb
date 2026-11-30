@@ -1,15 +1,22 @@
+require "logger"
 require "machine_time_client/version"
 #require 'machine_time_client/machine'
 #require 'machine_time_client/session'
 require 'yaml'
 
-module Warning
-  def warn(str)
-    return if str.match?("gems")
+module MachineTimeClient
+  # Hide warnings that come from installed gems. Extending Warning (instead of
+  # redefining Warning#warn) keeps the built-in method reachable through super.
+  module GemWarningFilter
+    def warn(message, *args)
+      return if message.to_s.include?("gems")
 
-    super
+      super
+    end
+    ruby2_keywords(:warn) if respond_to?(:ruby2_keywords, true)
   end
 end
+Warning.extend(MachineTimeClient::GemWarningFilter)
 
 module MachineTimeClient
 	@default_machine = 'MACHINE-1'
